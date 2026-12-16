@@ -2479,7 +2479,7 @@ void MenuCommon::RenderMainMenuHeaderMessages(RenderMenuContext& ctx)
                 ImGui::SetWindowFontScale(menuResScale);
         }
     }
-    else if (currentFeature->IsFrozen())
+    else if (false)
     {
         ImGui::Spacing();
 
@@ -2506,7 +2506,7 @@ void MenuCommon::RenderActiveUpscalerSettings(RenderMenuContext& ctx)
     auto& menuResScale = ctx.menuResScale;
     auto& primaryGpu = *ctx.primaryGpu;
 
-    if (currentFeature != nullptr && !currentFeature->IsFrozen())
+    if (currentFeature != nullptr && currentFeature->IsInited())
     {
         // UPSCALERS -----------------------------
         ImGui::SeparatorText("Upscalers");
@@ -2627,7 +2627,7 @@ void MenuCommon::RenderActiveUpscalerSettings(RenderMenuContext& ctx)
         }
     }
 
-    if (currentFeature != nullptr && !currentFeature->IsFrozen())
+    if (currentFeature != nullptr && currentFeature->IsInited())
     {
         const bool usesDlssd = currentFeature->GetUpscalerType() == Upscaler::DLSSD;
 
@@ -5584,7 +5584,7 @@ void MenuCommon::RenderActiveImageSettings(RenderMenuContext& ctx)
 
     bool rcasEnabled = false;
 
-    if (currentFeature != nullptr && !currentFeature->IsFrozen())
+    if (currentFeature != nullptr && currentFeature->IsInited())
     {
         // SHARPNESS -----------------------------
         ImGui::SeparatorText("Sharpness");
@@ -5909,7 +5909,7 @@ void MenuCommon::RenderActiveImageSettings(RenderMenuContext& ctx)
                 config->QualityRatio_UltraPerformance = qUp;
         }
 
-        if (currentFeature != nullptr && !currentFeature->IsFrozen())
+        if (currentFeature != nullptr && currentFeature->IsInited())
         {
             // OUTPUT SCALING -----------------------------
             // if (state.api == DX12 || state.api == DX11)
@@ -6015,7 +6015,7 @@ void MenuCommon::RenderActiveImageSettings(RenderMenuContext& ctx)
                 ImGui::SliderFloat("Ratio", &_ssRatio, 0.5f, 3.0f, "%.2f");
                 ImGui::EndDisabled();
 
-                if (currentFeature != nullptr && !currentFeature->IsFrozen())
+                if (currentFeature != nullptr && currentFeature->IsInited())
                 {
                     ImGui::Text("Output Scaling is %s, Target Res: %dx%d (%.2f)\nJitter Count: %d",
                                 config->OutputScalingEnabled.value_or_default() ? "ENABLED" : "DISABLED",
