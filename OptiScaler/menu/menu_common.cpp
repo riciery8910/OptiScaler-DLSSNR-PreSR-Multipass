@@ -7945,8 +7945,8 @@ void MenuCommon::RenderMainMenuWindow(RenderMenuContext& ctx)
     }
 
     // Detached utility windows owned by the main menu.
-    RenderMipmapBiasWindow(ctx, flags);
-    RenderHudlessResourcesWindow(ctx, flags);
+    RenderMipmapBiasWindow(ctx, flags | ImGuiWindowFlags_AlwaysAutoResize);
+    RenderHudlessResourcesWindow(ctx, flags | ImGuiWindowFlags_AlwaysAutoResize);
 
     if (config->UseHQFont.value_or_default())
         ImGui::PopFontSize();
