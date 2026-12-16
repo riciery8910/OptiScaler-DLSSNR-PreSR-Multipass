@@ -7899,7 +7899,7 @@ void MenuCommon::RenderMainMenuWindow(RenderMenuContext& ctx)
     ImGuiWindowFlags flags = 0;
     flags |= ImGuiWindowFlags_NoSavedSettings;
     flags |= ImGuiWindowFlags_NoCollapse;
-    flags |= ImGuiWindowFlags_AlwaysAutoResize;
+    // Claire Stable Menu: manual resizing
 
     if (lastMenuScale != menuResScale)
     {
@@ -7917,7 +7917,7 @@ void MenuCommon::RenderMainMenuWindow(RenderMenuContext& ctx)
         style.MouseCursorScale = 1.0f;
         CopyMemory(style.Colors, styleold.Colors, sizeof(style.Colors)); // Restore colors
 
-        ImGui::SetNextWindowSize({ 1.0f, 1.0f });
+        // Claire Stable Menu: preserve window dimensions
     }
 
     // Main menu window
@@ -7928,6 +7928,7 @@ void MenuCommon::RenderMainMenuWindow(RenderMenuContext& ctx)
                              (state.detectedQuirks.size() > 0) ? "(Q)" : "", state.isOptiPatcherSucceed ? "(OP)" : "");
     }
 
+    ImGui::SetNextWindowSize(ImVec2(800.0f, 900.0f), ImGuiCond_FirstUseEver);
     if (ImGui::Begin(windowTitle.c_str(), NULL, flags))
     {
         // Header/status messages shown above the two-column settings table.
